@@ -1,27 +1,15 @@
 nums = [1,1,2,2,2,3,3,3,4,4,4,5,5]
 st = []
-lenc = 1
-max_len = 0
-raw = []
-for i in nums:
+ma = [0,0]
+for i in range(len(nums)):
   if not st:
-    st.append(i)
+    st.append([i,1])
     continue
-  b = st.pop(-1)
-  if b == i:
-    #print(b, i, "они равны")
-    st.append(b)
-    st.append(i)
-    #print(st)
-    lenc += 1
+  if nums[st[-1][0]] == nums[i]:
+    st[-1][1] += 1
   else:
-    #print(b, i,"они не равны")
-    st.clear()
-    st.append(i)
-    lenc = 1
-  print(st)
-  print(lenc)
-print(st)
-print(raw)
-
-#Пока еще думаю
+    b = st.pop()
+    if b[1] > ma[1]:
+      ma = b
+    st.append([i,1])
+print(ma)
